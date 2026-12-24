@@ -1,0 +1,97 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 16px;
+    background: white;
+    font-family: "Nunito", sans-serif;
+    text-align: center;
+}
+
+.container {
+    width: 100%;
+}
+
+/* Change 500px to resize the GIF */
+.gif_container {
+    width: min(500px, 70vw);
+    margin: 0 auto;
+}
+
+.gif_container img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+h1 {
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+    color: #d32f2f;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+button {
+    max-width: 100%;
+    padding: 10px 20px;
+    font: inherit;
+    font-size: 1.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.yes-button {
+    background: #fa0561;
+    color: white;
+}
+
+.yes-button:hover {
+    background: #e03777;
+}
+
+.no-button {
+    background: #d3d3d3;
+    color: black;
+}
+
+/* Yes button while it is growing */
+.yes-button.growing {
+    position: fixed;
+    z-index: 1;
+    max-width: none;
+    padding: 0;
+}
+
+.yes-button.animate {
+    transition: left 0.3s, top 0.3s, width 0.3s, height 0.3s, font-size 0.3s;
+}
+
+/* No stays on top while Yes is animating */
+.no-button {
+    position: relative;
+    z-index: 2;
+}
+
+/* Final step: cover everything, including No */
+.yes-button.fullscreen {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    font-size: min(12vw, 80px) !important;
+    border-radius: 0;
+    z-index: 3;
+}
